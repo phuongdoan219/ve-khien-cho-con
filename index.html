@@ -44,6 +44,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .bub{position:absolute;left:50%;transform:translateX(-50%);width:84%;max-width:380px;background:#fff;border:3px solid #DC6803;border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 20px #0005;animation:pop .3s ease}
 .bub p{margin:0;font-weight:700;font-size:16px;line-height:1.4}
 .bub .btn{min-height:42px;font-size:16px;margin-top:10px}
+#wv{position:absolute;left:0;right:0;top:20%;text-align:center;z-index:4;pointer-events:none;font:800 clamp(30px,9vw,46px)/1.05 "Baloo 2","Plus Jakarta Sans",sans-serif;color:#FEC63F;-webkit-text-stroke:5px #3b0000;paint-order:stroke fill;text-shadow:0 5px 0 #3b0000;animation:wv 1.6s ease-out both}
+@keyframes wv{0%{transform:scale(2.4) rotate(-6deg);opacity:0}15%{transform:scale(1) rotate(-3deg);opacity:1}30%{transform:scale(1.08) rotate(-3deg)}80%{opacity:1}100%{opacity:0}}
 #ko{position:absolute;left:0;right:0;top:30%;text-align:center;z-index:4;pointer-events:none;font:800 clamp(48px,14vw,72px)/1 "Baloo 2","Plus Jakarta Sans",sans-serif;color:#ff3b30;-webkit-text-stroke:6px #1a0000;paint-order:stroke fill;text-shadow:0 6px 0 #1a0000,0 0 30px #ff000088;animation:ko 1.3s ease-out both}
 @keyframes ko{0%{transform:scale(3);opacity:0}18%{transform:scale(.9);opacity:1}26%{transform:scale(1.05)}75%{opacity:1}100%{transform:scale(1);opacity:0}}
 canvas{transition:filter .9s ease}
@@ -119,6 +121,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div id="tut" hidden><div id="tutR"></div><div class="bub" id="tutB"><p id="tutT"></p><button class="btn" id="tutN">Tiếp</button></div></div>
 <div id="toast" hidden></div>
 <div id="ko" hidden>ÔI KHÔNG!</div>
+<div id="wv" hidden>CẢ ĐÀN QUÁI ẬP TỚI!</div>
 <div id="hint" hidden>Mẹ vẽ một nét để che cho con đi!</div>
 
 <div class="ov on" id="ovStart"><div class="hero"><h1><span class="l1">Bảo vệ con,</span><span class="l2">mẹ ơi!</span></h1><div class="sub">Lá Chắn Của Mẹ</div></div><div class="startb"><button class="btn" id="bStart">Bắt Đầu Ngay</button></div></div>
@@ -136,7 +139,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div class="ov" id="ovEnd"><div class="card">
 <div class="stars" id="eStars"></div>
 <h2 id="eTitle"></h2>
-<p class="sneakw" id="eSneak" hidden>Quái vật lẻn vào ngay sát bên con, từ chỗ mẹ không ngờ nhất…</p>
+<p class="sneakw" id="eSneak" hidden>Cả đàn quái ập tới cùng lúc, khiên của mẹ bị hất văng!</p>
 <img class="failimg" id="eImg" alt="" hidden>
 <p id="eBody"></p>
 <p class="fact" id="eSrc"></p>
@@ -232,6 +235,8 @@ function sfx(k){if(!AU.ctx||AU.muted)return;const t=AU.ctx.currentTime;switch(k)
  case"drop":tone(240,t,.28,"sine",.35,0,.45);noise(t,.15,.2,300,"lowpass");break;
  case"spawn":tone(380,t,.22,"sawtooth",.05,0,2.2);noise(t,.18,.05,1800);break;
  case"bonk":tone(300+Math.random()*80,t,.12,"square",.11,0,.55);noise(t,.06,.1,900);break;
+ case"smash":noise(t,.5,.6,500,"lowpass");tone(90,t,.5,"square",.3,0,.4);tone(600,t,.3,"sawtooth",.12,0,.3);break;
+ case"alarm":[0,.22,.44].forEach(d=>{tone(880,t+d,.16,"square",.14);tone(660,t+d+.11,.1,"square",.12)});break;
  case"tick":tone(1250,t,.06,"square",.12);break;
  case"win":[72,76,79,84].forEach((m,i)=>tone(mf(m),t+i*.09,.22,"square",.12));[72,76,79,84].forEach(m=>tone(mf(m),t+.4,.9,"triangle",.1));[96,100,103].forEach((m,i)=>tone(mf(m),t+.5+i*.07,.2,"sine",.06));break;
  case"fail":noise(t,.6,.45,700,"lowpass");tone(110,t,.7,"sawtooth",.28,0,.35);[67,66,65,64].forEach((m,i)=>tone(mf(m),t+.55+i*.32,i===3?.9:.3,"triangle",.16,0,i===3?.94:.98));break;}}
@@ -264,14 +269,14 @@ function fit(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1
 new ResizeObserver(fit).observe(cv);
 
 const M=Matter,eng=M.Engine.create();eng.gravity.y=1;eng.positionIterations=12;eng.velocityIterations=10;
-let cur=null,terr=[],lv=0,state="menu",pts=[],inkUsed=0,stroke=null,loc=[],a0=0,mons=[],kid=null,t0=0,last=0,spawnT=[],nG=0,endAt=0,res=null,tries=0;
+let shakeAt=0,cur=null,terr=[],lv=0,state="menu",pts=[],inkUsed=0,stroke=null,loc=[],a0=0,mons=[],kid=null,t0=0,last=0,spawnT=[],nG=0,endAt=0,res=null,tries=0;
 const st={fails:0,nfails:0,ink:[]};
 const SL=0.129;
 const gy=x=>L[lv].slope?735+SL*(x-CX):742;
 
-function setup(){cv.style.filter="";$("hud").style.opacity="";document.querySelector(".bars").style.opacity="";$("ko").hidden=true;
+function setup(){cv.style.filter="";$("wv").hidden=true;shakeAt=0;$("hud").style.opacity="";document.querySelector(".bars").style.opacity="";$("ko").hidden=true;
  M.Composite.clear(eng.world,false);mons=[];stroke=null;pts=[];loc=[];inkUsed=0;nG=0;res=null;
- const c=L[lv];cur=Object.assign({},c);if(tries===0){cur.n=Math.round(c.n*1.3);cur.v=c.v*1.15;cur.sneak=1}
+ const c=L[lv];cur=Object.assign({},c);if(tries===0){cur.n=Math.round(c.n*1.2);cur.v=c.v*1.1;cur.sneak=1}
  if(c.slope){const a=Math.atan(SL);M.Composite.add(eng.world,M.Bodies.rectangle(CX-100*Math.sin(a),735+100*Math.cos(a),1400,200,{isStatic:true,angle:a,friction:.6}))}
  else M.Composite.add(eng.world,M.Bodies.rectangle(CX,742+100,1400,200,{isStatic:true,friction:.9}));
  M.Composite.add(eng.world,[M.Bodies.rectangle(-30,H/2,60,H*2,{isStatic:true}),M.Bodies.rectangle(W+30,H/2,60,H*2,{isStatic:true})]);
@@ -310,6 +315,9 @@ function release(){
  if(tutStep===4){tutStep=0;tutDone=true;toast("Khiên rơi rồi! Giữ con an toàn tới hết giờ nhé!",2600)}
  sfx("drop");music("tense");step.sn=0;state="run";t0=performance.now();const n=cur.n;const T=(cur.t-2.5)*1000;spawnT=Array.from({length:n},(_,i)=>300+i*T/Math.max(1,n-1));
 }
+function bossWave(now){const c=cur;$("wv").hidden=false;$("wv").style.animation="none";void $("wv").offsetWidth;$("wv").style.animation="";sfx("alarm");
+ const fromL=c.lair.x<CX,bx=fromL?70:W-70,b=M.Bodies.circle(bx,Math.max(150,kid.position.y-260),46,{frictionAir:.01,restitution:.3,density:.02,label:"mon"});b.boss=1;b.ph=0;b.diz=0;b.rush=1;mons.push(b);M.Composite.add(eng.world,b);
+ for(let i=0;i<8;i++)setTimeout(()=>{if(state!=="run")return;const s=i%2?35:W-35,m=M.Bodies.circle(s,Math.max(130,kid.position.y-120-Math.random()*220),25,{frictionAir:.02,restitution:.5,density:.0005,label:"mon"});m.ph=Math.random()*6;m.diz=0;m.rush=1;mons.push(m);M.Composite.add(eng.world,m);sfx("spawn")},600+i*160)}
 function spawn(i){sfx("spawn");const c=cur;let x=c.lair.x,y=c.lair.y;
  if(c.side&&i%2){x=c.lair.x<CX?W+40:-40;y=260+Math.random()*260}
  const b=M.Bodies.circle(x+(Math.random()-.5)*30,y+(Math.random()-.5)*30,25,{frictionAir:.02,restitution:.5,density:.0005,label:"mon"});
@@ -317,21 +325,21 @@ function spawn(i){sfx("spawn");const c=cur;let x=c.lair.x,y=c.lair.y;
 M.Events.on(eng,"collisionActive",e=>{for(const p of e.pairs){const A=p.bodyA.parent,B=p.bodyB.parent;if(A.label==="mon"&&B.label==="stroke")A.tch=performance.now();else if(B.label==="mon"&&A.label==="stroke")B.tch=performance.now()}});
 M.Events.on(eng,"collisionStart",e=>{for(const p of e.pairs){const A=p.bodyA.parent,B=p.bodyB.parent;
  const m=A.label==="mon"?A:B.label==="mon"?B:null;if(!m)continue;const o=m===A?B:A;
- if(o.label==="kid"&&state==="run")end(false,m.sneak?"sneak":"mon");else if(o.label==="stroke"){if(performance.now()-m.diz>250)sfx("bonk");m.diz=performance.now()}}});
+ if(o.label==="kid"&&state==="run")end(false,step.sn?"sneak":"mon");else if(o.label==="stroke"){if(m.boss&&performance.now()-(o.knock||0)>500){o.knock=performance.now();const s=m.position.x<o.position.x?1:-1;M.Body.translate(o,{x:0,y:-12});M.Body.setVelocity(o,{x:s*22,y:-24});M.Body.setAngularVelocity(o,s*.5);shakeAt=performance.now();sfx("smash")}if(performance.now()-m.diz>250)sfx("bonk");m.diz=performance.now()}}});
 
 function strokePts(){const c=Math.cos(stroke.angle-a0),s=Math.sin(stroke.angle-a0);return loc.map(p=>({x:stroke.position.x+p.x*c-p.y*s,y:stroke.position.y+p.x*s+p.y*c}))}
 function step(now){
  const c=cur,el=now-t0;
- if(c.sneak&&!step.sn&&state==="run"&&el>(c.t-3.2)*1000){step.sn=1;const sx=kid.position.x+(Math.random()<.5?-48:48),b=M.Bodies.circle(sx,kid.position.y-50,25,{frictionAir:.02,restitution:.5,density:.0005,label:"mon"});b.ph=0;b.diz=0;b.sneak=1;b.born=now;mons.push(b);M.Composite.add(eng.world,b);sfx("spawn")}
+ if(c.sneak&&!step.sn&&state==="run"&&el>(c.t-5)*1000){step.sn=1;bossWave(now)}
  while(spawnT.length&&el>=spawnT[0]){spawnT.shift();spawn(c.n-spawnT.length-1)}
  const tx=kid.position.x,ty=kid.position.y-10,gs=eng.gravity.y*eng.gravity.scale;
  for(const m of mons){M.Body.applyForce(m,m.position,{x:0,y:-gs*m.mass});
-  if(state!=="run"||now-m.diz<450)continue;
+  if(state!=="run"||(!m.boss&&now-m.diz<450))continue;
   let dx=tx-m.position.x,dy=ty-m.position.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
-  const w=Math.sin(now/260+m.ph)*.9,vx=dx*c.v-dy*w,vy=dy*c.v+dx*w;
-  const kk=now-(m.tch||0)<200?0:.05;M.Body.setVelocity(m,{x:m.velocity.x+(vx-m.velocity.x)*kk,y:m.velocity.y+(vy-m.velocity.y)*kk})}
+  const sp=m.boss?6.5:m.rush?c.v*1.6:c.v,w=Math.sin(now/260+m.ph)*.9,vx=dx*sp-dy*w,vy=dy*sp+dx*w;
+  const kk=m.boss?.12:now-(m.tch||0)<200?0:.05;M.Body.setVelocity(m,{x:m.velocity.x+(vx-m.velocity.x)*kk,y:m.velocity.y+(vy-m.velocity.y)*kk})}
  if(state==="run"){
-  const left=Math.max(0,c.t-el/1000),cl=Math.ceil(left);if(cl!==step.cl){step.cl=cl;if(cl<=3&&cl>0)sfx("tick")}$("timer").textContent=cl+"s";
+  const left=c.sneak&&el<(c.t+5)*1000?Math.max(1,c.t-el/1000):Math.max(0,c.t-el/1000),cl=Math.ceil(left);if(cl!==step.cl){step.cl=cl;if(cl<=3&&cl>0)sfx("tick")}$("timer").textContent=cl+"s";
   if(c.ng&&stroke){const t=strokePts().some(p=>inKid(p,7));nG=t?nG+1/60:Math.max(0,nG-.5/60);$("ng").style.width=Math.min(100,nG/c.ng*100)+"%";if(nG>=c.ng)end(false,"ng")}
   if(left<=0&&state==="run")end(true)}
 }
@@ -350,7 +358,7 @@ function end(win,why){
   const alt=!win&&!lastLv;$("bAlt").hidden=!alt||tries<3;$("bAlt").textContent="Thôi, bỏ qua màn này";$("bAlt").onclick=next;
   if(lastLv&&!win){$("bAlt").hidden=false;$("bAlt").textContent="Thử lại màn này";$("bAlt").onclick=intro}
   show("ovEnd")},win?700:1900);
- if(!win){$("ko").hidden=false;cv.style.filter="grayscale(.75) brightness(.85) contrast(1.15)";$("hud").style.opacity=".35";document.querySelector(".bars").style.opacity=".35"}
+ if(!win){$("wv").hidden=true;$("ko").hidden=false;cv.style.filter="grayscale(.75) brightness(.85) contrast(1.15)";$("hud").style.opacity=".35";document.querySelector(".bars").style.opacity=".35"}
 }
 function next(){tries=0;if(lv<L.length-1){lv++;intro()}else final()}
 function final(){
@@ -401,7 +409,7 @@ function block(b){const[c1,c2,hl]=SK[b.sk],x=(b.bx??b.position.x)-b.w/2,y=(b.by?
  ctx.restore()}
 function line(p,col,wd){if(p.length<2)return;ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);for(const q of p)ctx.lineTo(q.x,q.y);ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.lineCap=ctx.lineJoin="round";ctx.stroke()}
 function render(now){
- ctx.clearRect(0,0,W,H);const bad=res&&!res.win,fx=bad?now-endAt:1e9;ctx.save();if(fx<450){const a=(1-fx/450)*9;ctx.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}
+ ctx.clearRect(0,0,W,H);const bad=res&&!res.win,fx=bad?now-endAt:1e9;ctx.save();if(now-shakeAt<500){const a=(1-(now-shakeAt)/500)*14;ctx.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}if(fx<450){const a=(1-fx/450)*9;ctx.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}
  const b=im["bg"+(lv+1)];if(b&&b.complete)ctx.drawImage(b,-10,-10,W+20,H+20);
  if(state==="menu"){ctx.restore();return}const c=L[lv];
  spr("l"+(lv+1),c.lair.x,c.lair.y+c.lair.h/2,c.lair.h);
@@ -415,7 +423,7 @@ function render(now){
  for(const m of mons){const d=Math.hypot(m.position.x-kid.position.x,m.position.y-kid.position.y);
   const k=now-m.diz<600?3:(d<170||(res&&!res.win))?2:1;
   ctx.globalAlpha=res&&res.win?Math.max(0,1-(now-endAt)/700):m.sneak?Math.min(1,(now-m.born)/500):1;
-  spr(`m${lv+1}_${k}`,m.position.x,m.position.y+40,k===2?90:82,m.velocity.x<-.3);ctx.globalAlpha=1}
+  spr(`m${lv+1}_${k}`,m.position.x,m.position.y+(m.boss?75:40),m.boss?160:(k===2?90:82),m.velocity.x<-.3);ctx.globalAlpha=1}
  ctx.restore();if(bad){const k=Math.min(1,fx/1100),r=620-470*k*k,kx=kid.position.x,ky=kid.position.y-10,gr=ctx.createRadialGradient(kx,ky,r*.55,kx,ky,r);gr.addColorStop(0,"rgba(20,0,0,0)");gr.addColorStop(1,`rgba(15,0,0,${.88*Math.min(1,fx/500)})`);ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
   if(fx<160){ctx.fillStyle=`rgba(255,40,30,${.55*(1-fx/160)})`;ctx.fillRect(0,0,W,H)}}
 }
