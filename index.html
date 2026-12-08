@@ -94,6 +94,15 @@ canvas{transition:filter .9s ease}
 form{display:grid;gap:8px;text-align:left;margin-top:6px}
 label{font-size:13px;font-weight:700}
 input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #e7cfa4;background:#fff;color:#292929;min-height:44px}
+.fin{padding:14px 14px 10px}.fin h2{margin:8px 0 2px}.lead1{margin:0 0 8px}
+.srow{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px dashed #DC6803;border-radius:16px;padding:6px 10px}
+.srow img{width:64px;height:64px;flex:none}.srow b{display:block;color:#DC6803;font-size:18px;line-height:1.2}.srow p{margin:2px 0 0;font-size:13px}
+.hurt{font-size:14px;padding:8px 10px}
+.cta{background:#fff;border:3px solid #DC6803;border-radius:18px;padding:12px;box-shadow:0 6px 0 #a34d02}
+.ctah{font-weight:800;font-size:17px;color:#b3261e;text-align:center;line-height:1.3;margin-bottom:2px}
+.btn.go{font-size:19px;min-height:56px;background:linear-gradient(#ff7a1a,#DC6803);animation:breathe 1.4s ease-in-out infinite}
+.micro{font-size:12px;color:#6b5a44;text-align:center;margin:8px 0 0}
+.again{background:none;border:0;color:#6b5a44;text-decoration:underline;font:600 14px "Plus Jakarta Sans",sans-serif;margin-top:10px;cursor:pointer;min-height:40px}
 .small{font-size:12px;color:#6b5a44;margin-top:8px}
 </style>
 <canvas id="cv"></canvas>
@@ -127,28 +136,28 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <button class="btn ghost" id="bAlt"></button>
 </div></div>
 
-<div class="ov" id="ovFinal"><div class="card">
+<div class="ov" id="ovFinal"><div class="card fin">
 <div id="fA">
 <div class="hurt" id="fHurt" hidden></div>
-<div class="shield"><img id="fKid" alt="Con cầm khiên"></div>
-<h2>Mẹ đâu thể vẽ khiên cho con mãi…</h2>
-<p>Tấm khiên bền nhất là <b>kỹ năng con tự mang theo</b>: biết nói "không", hiểu cảm xúc và biết tìm người giúp.</p>
-<div class="style"><span class="small">Kiểu bảo vệ con của mẹ</span><img id="fBadge" alt=""><b id="fStyle"></b><p id="fDesc"></p></div>
-<p>Để lại thông tin, TeenCare tặng mẹ <b>cẩm nang "5 kỹ năng tự bảo vệ cho con"</b> nhé:</p>
-<form id="lead">
-<label for="fn">Mẹ (hoặc ba) tên gì ạ?</label><input id="fn" required autocomplete="name">
-<label for="fp">Số điện thoại / Zalo của mẹ</label><input id="fp" required inputmode="tel" autocomplete="tel" pattern="[0-9 +]{9,13}">
-<label for="fa">Con mình năm nay mấy tuổi rồi?</label><select id="fa" required><option value="">Chọn độ tuổi</option><option>8–10 tuổi</option><option>11–13 tuổi</option><option>14–16 tuổi</option><option>17–18 tuổi</option></select>
-<button class="btn" type="submit">Gửi cẩm nang cho mẹ</button>
+<div class="srow"><img id="fBadge" alt=""><div><span class="small">Kiểu bảo vệ con của mẹ</span><b id="fStyle"></b><p id="fDesc"></p></div></div>
+<h2>Mẹ đâu thể che cho con mãi…</h2>
+<p class="lead1">Nhưng mẹ có thể giúp con tự có <b>lá chắn riêng</b>.</p>
+<form id="lead" class="cta">
+<div class="ctah">Nhận tư vấn <u>miễn phí</u> từ chuyên gia tâm lý TeenCare</div>
+<label for="fp">Số điện thoại / Zalo của mẹ</label><input id="fp" required inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678" pattern="(\+84|0)[0-9 .]{8,12}">
+<label for="fa">Con mình năm nay mấy tuổi?</label><select id="fa" required><option value="">Chọn độ tuổi</option><option>8–10 tuổi</option><option>11–13 tuổi</option><option>14–16 tuổi</option><option>17–18 tuổi</option></select>
+<button class="btn go" type="submit">Gọi tư vấn cho tôi ngay</button>
+<p class="micro">Chỉ mất 10 giây · Thông tin được bảo mật<br>Tặng kèm cẩm nang <b>"5 kỹ năng tự bảo vệ cho con"</b></p>
 </form>
 </div>
 <div id="fB" hidden>
-<h2>Cảm ơn mẹ nhiều lắm!</h2>
-<p>TeenCare sẽ nhắn mẹ qua Zalo sớm thôi ạ. Mẹ rủ thêm các mẹ khác cùng chơi nhé!</p>
+<div class="shield"><img id="fKid" alt="Con cầm khiên"></div>
+<h2>Xong rồi mẹ ơi!</h2>
+<p>Chuyên gia TeenCare sẽ gọi cho mẹ sớm nhất. Mẹ gửi game cho các mẹ khác cùng chơi nhé!</p>
 <button class="btn" id="bShare">Sao chép link gửi các mẹ khác</button>
 <p class="small" id="shareMsg"></p>
 </div>
-<button class="btn ghost" id="bAgain">Chơi lại từ đầu</button>
+<button class="again" id="bAgain">Chơi lại từ đầu</button>
 </div></div>
 </div></div>
 
@@ -298,10 +307,10 @@ function final(){
  let s=["Mẹ kiểu Đồng hành","Mẹ biết lúc nào cần che, lúc nào nên buông. Tuyệt lắm!",3];
  if(st.nfails>=1||avg>.72)s=["Mẹ kiểu Lồng kính","Mẹ che kỹ quá, con chẳng còn khoảng thở để tự lớn.",1];
  else if(st.fails>=3)s=["Mẹ kiểu Thả diều","Mẹ cho con nhiều tự do, nhưng con hay phải tự xoay xở một mình.",2];
- const hurt=st.fails+st.nfails;$("fHurt").hidden=!hurt;$("fHurt").textContent=`Chỉ trong game thôi mà con đã bị tổn thương ${hurt} lần. Ngoài đời đâu có nút "Vẽ lại"…`;
+ const hurt=st.fails+st.nfails;$("fHurt").hidden=!hurt;$("fHurt").textContent=`Con đã bị tổn thương ${hurt} lần. Ngoài đời đâu có nút "Vẽ lại"…`;
  $("fBadge").src=IMG["badge"+s[2]];$("fBadge").alt=s[0];$("fStyle").textContent=s[0];$("fDesc").textContent=s[1];$("fA").hidden=false;$("fB").hidden=true;show("ovFinal")}
 $("lead").addEventListener("submit",e=>{e.preventDefault();
- const data={ten:$("fn").value.trim(),sdt:$("fp").value.trim(),tuoi:$("fa").value,phong_cach:$("fStyle").textContent,thua:st.fails,ngot_ngat:st.nfails,thoi_gian:new Date().toLocaleString("vi-VN")};
+ const data={sdt:$("fp").value.trim(),tuoi:$("fa").value,phong_cach:$("fStyle").textContent,thua:st.fails,ngot_ngat:st.nfails,thoi_gian:new Date().toLocaleString("vi-VN")};
  if(LEAD_ENDPOINT)fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).catch(()=>{});
  console.log("lead",data);$("fA").hidden=true;$("fB").hidden=false});
 $("bShare").onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>$("shareMsg").textContent="Đã sao chép link rồi đó mẹ!",()=>$("shareMsg").textContent="Mẹ sao chép link trên thanh địa chỉ để gửi nhé.")};
