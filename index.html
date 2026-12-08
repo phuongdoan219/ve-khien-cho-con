@@ -94,7 +94,7 @@ canvas{transition:filter .9s ease}
 form{display:grid;gap:8px;text-align:left;margin-top:6px}
 label{font-size:13px;font-weight:700}
 input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #e7cfa4;background:#fff;color:#292929;min-height:44px}
-.fin{padding:12px 12px 8px}.fin .fh{font-size:21px;margin:6px 0}#fDesc{display:none}.srow img{width:48px!important;height:48px!important}.srow{padding:4px 10px!important}.hurt{font-size:13px!important;padding:6px 8px!important;margin-bottom:6px!important}
+.fin{padding:12px 12px 8px}.fin .fh{font-size:20px;margin:6px 0 2px}.why{font-size:13.5px;line-height:1.45;margin:0 0 8px;text-align:left}#fDesc{display:none}.srow img{width:48px!important;height:48px!important}.srow{padding:4px 10px!important}.hurt{font-size:13px!important;padding:6px 8px!important;margin-bottom:6px!important}
 .cta input,.cta select{min-height:42px!important;padding:8px 12px!important}.cta label{margin-top:2px!important}.fin h2{margin:8px 0 2px}.lead1{margin:0 0 8px}
 .srow{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px dashed #DC6803;border-radius:16px;padding:6px 10px}
 .srow img{width:64px;height:64px;flex:none}.srow b{display:block;color:#DC6803;font-size:18px;line-height:1.2}.srow p{margin:2px 0 0;font-size:13px}
@@ -105,7 +105,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 .cta label{font-weight:800;font-size:13.5px;color:#1f1f1f;margin-top:4px}
 .cta input,.cta select{background:#fffdf7;border:0;border-radius:14px;min-height:46px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.row2>div{display:grid;gap:4px}
-.btn.go{font-size:19px;min-height:56px;background:linear-gradient(#ff7a1a,#DC6803);animation:breathe 1.4s ease-in-out infinite}
+.btn.go{position:sticky;bottom:4px;z-index:2;font-size:19px;min-height:56px;background:linear-gradient(#ff7a1a,#DC6803);animation:breathe 1.4s ease-in-out infinite}
 .micro{font-size:12px;color:#4a3400;text-align:center;margin:8px 0 0}
 .again{background:none;border:0;color:#6b5a44;text-decoration:underline;font:600 14px "Plus Jakarta Sans",sans-serif;margin-top:10px;cursor:pointer;min-height:40px}
 .small{font-size:12px;color:#6b5a44;margin-top:8px}
@@ -145,7 +145,8 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div id="fA">
 <div class="hurt" id="fHurt" hidden></div>
 <div class="srow"><img id="fBadge" alt=""><div><span class="small">Kiểu bảo vệ con của mẹ</span><b id="fStyle"></b><p id="fDesc"></p></div></div>
-<h2 class="fh">Giúp con có <span style="color:#b3261e">lá chắn riêng</span>!</h2>
+<h2 class="fh">Mẹ đâu thể che cho con mọi lúc, mọi nơi…</h2>
+<p class="why">Ở trường, trên mạng, lúc đi chơi với bạn… mẹ đâu có ở đó. Thứ theo con đi khắp nơi là <b>kỹ năng sống</b> con tự có, và <b>một người đồng hành hiểu tâm lý</b> để con dám tâm sự. Để chuyên gia TeenCare cùng mẹ trang bị lá chắn ấy cho con nhé!</p>
 <form id="lead" class="cta">
 <div class="ctah">ĐĂNG KÝ NHẬN TƯ VẤN</div>
 <div class="ctas">Miễn phí · Chuyên gia tâm lý TeenCare gọi lại cho mẹ</div>
@@ -153,8 +154,8 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div><label for="fp">Số điện thoại*</label><input id="fp" required inputmode="tel" autocomplete="tel" placeholder="Số điện thoại" pattern="(\+84|0)[0-9 .]{8,12}"></div></div>
 <label for="fa">Con đang học lớp*</label><select id="fa" required><option value="">Chọn lớp của con</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select>
 <label for="fm">Điều ba mẹ muốn con thay đổi nhất là gì*</label><input id="fm" required placeholder="Để lại lời nhắn">
-<button class="btn go" type="submit">Gọi tư vấn cho tôi ngay</button>
-<p class="micro">Chỉ mất 30 giây · Thông tin được bảo mật<br>Tặng kèm cẩm nang <b>"5 kỹ năng tự bảo vệ cho con"</b></p>
+<button class="btn go" type="submit">Tư vấn miễn phí</button>
+<p class="micro">Chỉ mất 30 giây · Thông tin được bảo mật</p>
 </form>
 </div>
 <div id="fB" hidden>
