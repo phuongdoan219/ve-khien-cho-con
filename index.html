@@ -185,7 +185,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 const IMG=Object.fromEntries(["bg1", "l1", "m1_1", "m1_2", "m1_3", "bg2", "l2", "m2_1", "m2_2", "m2_3", "bg3", "l3", "m3_1", "m3_2", "m3_3", "bg4", "l4", "m4_1", "m4_2", "m4_3", "bg5", "l5", "m5_1", "m5_2", "m5_3", "bg6", "l6", "m6_1", "m6_2", "m6_3", "c1_1", "c2_1", "c1_2", "c2_2", "c1_3", "c2_3", "c3_1", "badge1", "c3_2", "badge2", "c3_3", "badge3", "c2s_1", "c2s_2", "c2s_3", "khien", "cover", "terr_bench", "terr_float", "terr_rock", "terr_stone", "terr_tile", "terr_wood", "logo", "hand", "f1", "f2", "f3", "f4", "f5", "f6"].map(k=>[k,"assets/"+k+".webp"]));
 </script>
 <script>
-{
+(function(){
 const LEAD_ENDPOINT=""; // dán URL webhook CRM (n8n, Google Apps Script...) vào đây khi đưa lên web
 const W=540,H=960,CX=270;
 const L=[
@@ -435,7 +435,7 @@ function render(now){
 }
 let fc=0;function loop(now){fc++;const slow=state==="end"&&res&&!res.win&&now-endAt<1300;if((state==="run"||state==="end")&&!(slow&&fc%4)){let n=0;while(last<now&&n<4){M.Engine.update(eng,1000/60);step(last);last+=1000/60;n++}if(last<now)last=now}else last=now;render(now);requestAnimationFrame(loop)}
 (function wait(){if(loaded<keys.length&&keys.length){setTimeout(wait,50);return}fit();requestAnimationFrame(loop)})();
-}
+})();
 </script>
 </body>
 </html>
