@@ -276,7 +276,7 @@ const gy=x=>L[lv].slope?735+SL*(x-CX):742;
 
 function setup(){cv.style.filter="";$("wv").hidden=true;shakeAt=0;$("hud").style.opacity="";document.querySelector(".bars").style.opacity="";$("ko").hidden=true;
  M.Composite.clear(eng.world,false);mons=[];stroke=null;pts=[];loc=[];inkUsed=0;nG=0;res=null;
- const c=L[lv];cur=Object.assign({},c);if(tries===0){cur.n=Math.round(c.n*1.2);cur.v=c.v*1.1;cur.sneak=1}
+ const c=L[lv];cur=Object.assign({},c);if(tries===0&&lv>0){cur.n=Math.round(c.n*1.2);cur.v=c.v*1.1;cur.sneak=1}
  if(c.slope){const a=Math.atan(SL);M.Composite.add(eng.world,M.Bodies.rectangle(CX-100*Math.sin(a),735+100*Math.cos(a),1400,200,{isStatic:true,angle:a,friction:.6}))}
  else M.Composite.add(eng.world,M.Bodies.rectangle(CX,742+100,1400,200,{isStatic:true,friction:.9}));
  M.Composite.add(eng.world,[M.Bodies.rectangle(-30,H/2,60,H*2,{isStatic:true}),M.Bodies.rectangle(W+30,H/2,60,H*2,{isStatic:true})]);
@@ -325,7 +325,7 @@ function spawn(i){sfx("spawn");const c=cur;let x=c.lair.x,y=c.lair.y;
 M.Events.on(eng,"collisionActive",e=>{for(const p of e.pairs){const A=p.bodyA.parent,B=p.bodyB.parent;if(A.label==="mon"&&B.label==="stroke")A.tch=performance.now();else if(B.label==="mon"&&A.label==="stroke")B.tch=performance.now()}});
 M.Events.on(eng,"collisionStart",e=>{for(const p of e.pairs){const A=p.bodyA.parent,B=p.bodyB.parent;
  const m=A.label==="mon"?A:B.label==="mon"?B:null;if(!m)continue;const o=m===A?B:A;
- if(o.label==="kid"&&state==="run")end(false,step.sn?"sneak":"mon");else if(o.label==="stroke"){if(m.boss&&performance.now()-(o.knock||0)>500){o.knock=performance.now();const s=m.position.x<o.position.x?1:-1;M.Body.translate(o,{x:0,y:-12});M.Body.setVelocity(o,{x:s*22,y:-24});M.Body.setAngularVelocity(o,s*.5);shakeAt=performance.now();sfx("smash")}if(performance.now()-m.diz>250)sfx("bonk");m.diz=performance.now()}}});
+ if(o.label==="kid"&&state==="run")end(false,step.sn?"sneak":"mon");else if(o.label==="stroke"){if(m.boss&&performance.now()-(o.knock||0)>500){o.knock=performance.now();const s=m.position.x<o.position.x?1:-1;M.Body.setVelocity(o,{x:o.velocity.x+s*11,y:o.velocity.y-10});M.Body.setAngularVelocity(o,s*.22);shakeAt=performance.now();sfx("smash")}if(performance.now()-m.diz>250)sfx("bonk");m.diz=performance.now()}}});
 
 function strokePts(){const c=Math.cos(stroke.angle-a0),s=Math.sin(stroke.angle-a0);return loc.map(p=>({x:stroke.position.x+p.x*c-p.y*s,y:stroke.position.y+p.x*s+p.y*c}))}
 function step(now){
@@ -339,7 +339,7 @@ function step(now){
   const sp=m.boss?6.5:m.rush?c.v*1.6:c.v,w=Math.sin(now/260+m.ph)*.9,vx=dx*sp-dy*w,vy=dy*sp+dx*w;
   const kk=m.boss?.12:now-(m.tch||0)<200?0:.05;M.Body.setVelocity(m,{x:m.velocity.x+(vx-m.velocity.x)*kk,y:m.velocity.y+(vy-m.velocity.y)*kk})}
  if(state==="run"){
-  const left=c.sneak&&el<(c.t+5)*1000?Math.max(1,c.t-el/1000):Math.max(0,c.t-el/1000),cl=Math.ceil(left);if(cl!==step.cl){step.cl=cl;if(cl<=3&&cl>0)sfx("tick")}$("timer").textContent=cl+"s";
+  const left=Math.max(0,c.t-el/1000),cl=Math.ceil(left);if(cl!==step.cl){step.cl=cl;if(cl<=3&&cl>0)sfx("tick")}$("timer").textContent=cl+"s";
   if(c.ng&&stroke){const t=strokePts().some(p=>inKid(p,7));nG=t?nG+1/60:Math.max(0,nG-.5/60);$("ng").style.width=Math.min(100,nG/c.ng*100)+"%";if(nG>=c.ng)end(false,"ng")}
   if(left<=0&&state==="run")end(true)}
 }
