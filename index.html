@@ -43,6 +43,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .bub{position:absolute;left:50%;transform:translateX(-50%);width:84%;max-width:380px;background:#fff;border:3px solid #DC6803;border-radius:18px;padding:12px 14px;text-align:center;box-shadow:0 8px 20px #0005;animation:pop .3s ease}
 .bub p{margin:0;font-weight:700;font-size:16px;line-height:1.4}
 .bub .btn{min-height:42px;font-size:16px;margin-top:10px}
+#ko{position:absolute;left:0;right:0;top:30%;text-align:center;z-index:4;pointer-events:none;font:800 clamp(48px,14vw,72px)/1 "Baloo 2","Plus Jakarta Sans",sans-serif;color:#ff3b30;-webkit-text-stroke:6px #1a0000;paint-order:stroke fill;text-shadow:0 6px 0 #1a0000,0 0 30px #ff000088;animation:ko 1.3s ease-out both}
+@keyframes ko{0%{transform:scale(3);opacity:0}18%{transform:scale(.9);opacity:1}26%{transform:scale(1.05)}75%{opacity:1}100%{transform:scale(1);opacity:0}}
+canvas{transition:filter .9s ease}
 #toast{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:84%;max-width:380px;background:#DC6803;color:#fff;font-weight:800;text-align:center;border-radius:16px;padding:10px 14px;border:3px solid #5A3A1A;z-index:4;animation:pop .3s ease}
 #hint{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);background:#292929d9;color:#fff;font-weight:700;padding:10px 16px;border-radius:14px;font-size:15px;text-align:center;pointer-events:none;width:max-content;max-width:86%}
 .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#29292966;backdrop-filter:blur(2px)}
@@ -98,6 +101,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div class="bars"><div class="bar" id="ibar"><i id="ink"></i><b>Thời gian &amp; Sự quan tâm</b></div><div class="bar" id="nbar" hidden><i id="ng"></i><b>Ngột ngạt</b></div></div>
 <div id="tut" hidden><div id="tutR"></div><div class="bub" id="tutB"><p id="tutT"></p><button class="btn" id="tutN">Tiếp</button></div></div>
 <div id="toast" hidden></div>
+<div id="ko" hidden>ÔI KHÔNG!</div>
 <div id="hint" hidden>Mẹ vẽ một nét để che cho con đi!</div>
 
 <div class="ov on" id="ovStart"><div class="hero"><h1><span class="l1">Bảo vệ con,</span><span class="l2">mẹ ơi!</span></h1><div class="sub">Vẽ Khiên Cho Con</div></div><div class="startb"><button class="btn" id="bStart">Bắt Đầu Ngay</button></div></div>
@@ -207,7 +211,7 @@ const st={fails:0,nfails:0,ink:[]};
 const SL=0.129;
 const gy=x=>L[lv].slope?735+SL*(x-CX):742;
 
-function setup(){
+function setup(){cv.style.filter="";$("hud").style.opacity="";document.querySelector(".bars").style.opacity="";$("ko").hidden=true;
  M.Composite.clear(eng.world,false);mons=[];stroke=null;pts=[];loc=[];inkUsed=0;nG=0;res=null;
  const c=L[lv];
  if(c.slope){const a=Math.atan(SL);M.Composite.add(eng.world,M.Bodies.rectangle(CX-100*Math.sin(a),735+100*Math.cos(a),1400,200,{isStatic:true,angle:a,friction:.6}))}
@@ -285,7 +289,8 @@ function end(win,why){
   $("bNext").onclick=()=>{if(win||lastLv)next();else intro()};
   const alt=!win&&!lastLv;$("bAlt").hidden=!alt||tries<3;$("bAlt").textContent="Thôi, bỏ qua màn này";$("bAlt").onclick=next;
   if(lastLv&&!win){$("bAlt").hidden=false;$("bAlt").textContent="Thử lại màn này";$("bAlt").onclick=intro}
-  show("ovEnd")},win?700:1300);
+  show("ovEnd")},win?700:1900);
+ if(!win){$("ko").hidden=false;cv.style.filter="grayscale(.75) brightness(.85) contrast(1.15)";$("hud").style.opacity=".35";document.querySelector(".bars").style.opacity=".35"}
 }
 function next(){tries=0;if(lv<L.length-1){lv++;intro()}else final()}
 function final(){
@@ -351,9 +356,10 @@ function render(now){
   const k=now-m.diz<600?3:(d<170||(res&&!res.win))?2:1;
   ctx.globalAlpha=res&&res.win?Math.max(0,1-(now-endAt)/700):1;
   spr(`m${lv+1}_${k}`,m.position.x,m.position.y+40,k===2?90:82,m.velocity.x<-.3);ctx.globalAlpha=1}
- ctx.restore();if(bad){const gr=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);gr.addColorStop(0,"#b3261e00");gr.addColorStop(1,`rgba(140,10,10,${Math.min(.55,fx/900)})`);ctx.fillStyle=gr;ctx.fillRect(0,0,W,H)}
+ ctx.restore();if(bad){const k=Math.min(1,fx/1100),r=620-470*k*k,kx=kid.position.x,ky=kid.position.y-10,gr=ctx.createRadialGradient(kx,ky,r*.55,kx,ky,r);gr.addColorStop(0,"rgba(20,0,0,0)");gr.addColorStop(1,`rgba(15,0,0,${.88*Math.min(1,fx/500)})`);ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  if(fx<160){ctx.fillStyle=`rgba(255,40,30,${.55*(1-fx/160)})`;ctx.fillRect(0,0,W,H)}}
 }
-function loop(now){if(state==="run"||state==="end"){let n=0;while(last<now&&n<4){M.Engine.update(eng,1000/60);step(last);last+=1000/60;n++}if(last<now)last=now}else last=now;render(now);requestAnimationFrame(loop)}
+let fc=0;function loop(now){fc++;const slow=state==="end"&&res&&!res.win&&now-endAt<1300;if((state==="run"||state==="end")&&!(slow&&fc%4)){let n=0;while(last<now&&n<4){M.Engine.update(eng,1000/60);step(last);last+=1000/60;n++}if(last<now)last=now}else last=now;render(now);requestAnimationFrame(loop)}
 (function wait(){if(loaded<keys.length&&keys.length){setTimeout(wait,50);return}fit();requestAnimationFrame(loop)})();
 }
 </script>
