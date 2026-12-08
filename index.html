@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Vẽ Khiên Cho Con</title>
+<title>Bảo vệ con, mẹ ơi! – Lá Chắn Của Mẹ</title>
 <meta name="claude:search" content="Mini game cho phụ huynh: vẽ một nét để làm khiên che chở nhân vật con khỏi các quái vật bay tượng trưng cho mối nguy tuổi dậy thì như nghiện điện thoại, người lạ trên mạng, bạn xấu, yêu sớm, áp lực và bắt nạt mạng. Game giải đố vật lý kiểu vẽ để bảo vệ, 6 màn, phong cách hoạt hình 2.5D tông kem cam, kết thúc bằng phong cách bảo vệ con và form nhận cẩm nang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@ input,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12
 <div id="ko" hidden>ÔI KHÔNG!</div>
 <div id="hint" hidden>Mẹ vẽ một nét để che cho con đi!</div>
 
-<div class="ov on" id="ovStart"><div class="hero"><h1><span class="l1">Bảo vệ con,</span><span class="l2">mẹ ơi!</span></h1><div class="sub">Vẽ Khiên Cho Con</div></div><div class="startb"><button class="btn" id="bStart">Bắt Đầu Ngay</button></div></div>
+<div class="ov on" id="ovStart"><div class="hero"><h1><span class="l1">Bảo vệ con,</span><span class="l2">mẹ ơi!</span></h1><div class="sub">Lá Chắn Của Mẹ</div></div><div class="startb"><button class="btn" id="bStart">Bắt Đầu Ngay</button></div></div>
 
 <div class="ov" id="ovIntro"><div class="card">
 <span class="tag" id="iLvl">Màn 1/6</span>
@@ -198,7 +198,7 @@ const $=id=>document.getElementById(id);
 const im={};let loaded=0;const keys=Object.keys(IMG);
 keys.forEach(k=>{const i=new Image();i.onload=()=>{loaded++};i.src=IMG[k];im[k]=i});
 $("ovStart").style.backgroundImage=`url(${IMG.cover})`;
-if(IMG.logo){const h=document.querySelector(".hero");h.innerHTML=`<img class="logo" src="${IMG.logo}" alt="Bảo vệ con, mẹ ơi! – Vẽ Khiên Cho Con">`}
+if(IMG.logo){const h=document.querySelector(".hero");h.innerHTML=`<img class="logo" src="${IMG.logo}" alt="Bảo vệ con, mẹ ơi! – Lá Chắn Của Mẹ">`}
 $("fKid").src=IMG.khien;
 
 const cv=$("cv"),ctx=cv.getContext("2d");
